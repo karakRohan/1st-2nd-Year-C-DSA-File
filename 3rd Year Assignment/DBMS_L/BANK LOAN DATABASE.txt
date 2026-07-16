@@ -1,0 +1,249 @@
+BANK LOAN DATABASE
+==========================================================
+
+SCHEMA
+
+BRANCH(Branch_Name, Branch_City, Assets)
+
+ACCOUNT(AccNo, Branch_Name, Balance)
+
+CUSTOMER(Customer_Name, Customer_Street, City)
+
+DEPOSITOR(Customer_Name, AccNo)
+
+LOAN(Loan_Number, Branch_Name, Amount)
+
+BORROWER(Customer_Name, Loan_Number)
+
+==========================================================
+i) CREATE TABLES (DDL)
+==========================================================
+
+CREATE TABLE BRANCH(
+    BRANCH_NAME VARCHAR2(30) PRIMARY KEY,
+    BRANCH_CITY VARCHAR2(30),
+    ASSETS NUMBER(12,2)
+);
+
+----------------------------------------------------------
+
+CREATE TABLE ACCOUNT(
+    ACCNO NUMBER PRIMARY KEY,
+    BRANCH_NAME VARCHAR2(30),
+    BALANCE NUMBER(12,2),
+
+    FOREIGN KEY(BRANCH_NAME)
+    REFERENCES BRANCH(BRANCH_NAME)
+);
+
+----------------------------------------------------------
+
+CREATE TABLE CUSTOMER(
+    CUSTOMER_NAME VARCHAR2(30) PRIMARY KEY,
+    CUSTOMER_STREET VARCHAR2(40),
+    CITY VARCHAR2(30)
+);
+
+----------------------------------------------------------
+
+CREATE TABLE DEPOSITOR(
+    CUSTOMER_NAME VARCHAR2(30),
+    ACCNO NUMBER,
+
+    PRIMARY KEY(CUSTOMER_NAME,ACCNO),
+
+    FOREIGN KEY(CUSTOMER_NAME)
+    REFERENCES CUSTOMER(CUSTOMER_NAME),
+
+    FOREIGN KEY(ACCNO)
+    REFERENCES ACCOUNT(ACCNO)
+);
+
+----------------------------------------------------------
+
+CREATE TABLE LOAN(
+    LOAN_NUMBER NUMBER PRIMARY KEY,
+    BRANCH_NAME VARCHAR2(30),
+    AMOUNT NUMBER(12,2),
+
+    FOREIGN KEY(BRANCH_NAME)
+    REFERENCES BRANCH(BRANCH_NAME)
+);
+
+----------------------------------------------------------
+
+CREATE TABLE BORROWER(
+    CUSTOMER_NAME VARCHAR2(30),
+    LOAN_NUMBER NUMBER,
+
+    PRIMARY KEY(CUSTOMER_NAME,LOAN_NUMBER),
+
+    FOREIGN KEY(CUSTOMER_NAME)
+    REFERENCES CUSTOMER(CUSTOMER_NAME),
+
+    FOREIGN KEY(LOAN_NUMBER)
+    REFERENCES LOAN(LOAN_NUMBER)
+);
+
+==========================================================
+ii) INSERT RECORDS (USER INPUT)
+==========================================================
+
+----------------------------
+BRANCH
+----------------------------
+
+INSERT INTO BRANCH
+VALUES(
+'&BRANCH_NAME',
+'&BRANCH_CITY',
+&ASSETS
+);
+
+Example Input
+
+Enter value for BRANCH_NAME : Main
+Enter value for BRANCH_CITY : Kolkata
+Enter value for ASSETS      : 5000000
+
+----------------------------------------------------------
+
+----------------------------
+ACCOUNT
+----------------------------
+
+INSERT INTO ACCOUNT
+VALUES(
+&ACCNO,
+'&BRANCH_NAME',
+&BALANCE
+);
+
+Example Input
+
+Enter value for ACCNO       : 1001
+Enter value for BRANCH_NAME : Main
+Enter value for BALANCE     : 25000
+
+----------------------------------------------------------
+
+----------------------------
+CUSTOMER
+----------------------------
+
+INSERT INTO CUSTOMER
+VALUES(
+'&CUSTOMER_NAME',
+'&CUSTOMER_STREET',
+'&CITY'
+);
+
+Example Input
+
+Enter value for CUSTOMER_NAME   : Amit
+Enter value for CUSTOMER_STREET : Garia
+Enter value for CITY            : Kolkata
+
+----------------------------------------------------------
+
+----------------------------
+DEPOSITOR
+----------------------------
+
+INSERT INTO DEPOSITOR
+VALUES(
+'&CUSTOMER_NAME',
+&ACCNO
+);
+
+Example Input
+
+Enter value for CUSTOMER_NAME : Amit
+Enter value for ACCNO         : 1001
+
+----------------------------------------------------------
+
+----------------------------
+LOAN
+----------------------------
+
+INSERT INTO LOAN
+VALUES(
+&LOAN_NUMBER,
+'&BRANCH_NAME',
+&AMOUNT
+);
+
+Example Input
+
+Enter value for LOAN_NUMBER : 501
+Enter value for BRANCH_NAME : Main
+Enter value for AMOUNT      : 150000
+
+----------------------------------------------------------
+
+----------------------------
+BORROWER
+----------------------------
+
+INSERT INTO BORROWER
+VALUES(
+'&CUSTOMER_NAME',
+&LOAN_NUMBER
+);
+
+Example Input
+
+Enter value for CUSTOMER_NAME : Amit
+Enter value for LOAN_NUMBER   : 501
+
+==========================================================
+iii) Display the names of all customers who have
+taken loans, the count of loans taken,
+and the total amount taken by each customer.
+==========================================================
+
+SELECT B.CUSTOMER_NAME,
+       COUNT(L.LOAN_NUMBER) AS TOTAL_LOANS,
+       SUM(L.AMOUNT) AS TOTAL_AMOUNT
+FROM BORROWER B
+JOIN LOAN L
+ON B.LOAN_NUMBER=L.LOAN_NUMBER
+GROUP BY B.CUSTOMER_NAME;
+
+==========================================================
+iv) Find the names of all customers who have
+taken loans in a particular branch.
+==========================================================
+
+SELECT DISTINCT B.CUSTOMER_NAME
+FROM BORROWER B
+JOIN LOAN L
+ON B.LOAN_NUMBER=L.LOAN_NUMBER
+WHERE L.BRANCH_NAME='&BRANCH_NAME';
+
+Example Input
+
+Enter value for BRANCH_NAME : Main
+
+==========================================================
+v) Update the balance to 10000 for a
+given customer name.
+==========================================================
+
+UPDATE ACCOUNT
+SET BALANCE=10000
+WHERE ACCNO IN
+(
+SELECT D.ACCNO
+FROM DEPOSITOR D
+WHERE D.CUSTOMER_NAME='&CUSTOMER_NAME'
+);
+
+Example Input
+
+Enter value for CUSTOMER_NAME : Amit
+
+==========================================================
+COMMIT;
+==========================================================

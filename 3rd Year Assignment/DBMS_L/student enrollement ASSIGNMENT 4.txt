@@ -1,0 +1,238 @@
+student enrollement ASSIGNMENT 4
+
+Problem statement:
+consider the following database of student enrollement in courses and books adopted for each
+course .
+Student (regno :string , name : string , major : string , bdate : int)
+Course (courseNo : int , cname : string , dept : string)
+Enroll ( regno : string , courseNo: int , sem : int , marks : int )
+Book_adaption ( courseNo: int , sem : int , book_isbn :int)
+Text( book_isbn : int , book-title : string , publisher : string , author : string).
+
+==========================================================
+                DBMS LAB – PROBLEM 4
+==========================================================
+
+SCHEMA
+
+STUDENT(RegNo, Name, Major, BDate)
+
+COURSE(CourseNo, CName, Dept)
+
+TEXT(Book_ISBN, Book_Title, Publisher, Author)
+
+ENROLL(RegNo, CourseNo, Sem, Marks)
+
+BOOK_ADAPTION(CourseNo, Sem, Book_ISBN)
+
+==========================================================
+i) CREATE TABLES (DDL)
+==========================================================
+
+CREATE TABLE STUDENT(
+    REGNO VARCHAR2(10) PRIMARY KEY,
+    NAME VARCHAR2(30),
+    MAJOR VARCHAR2(20),
+    BDATE NUMBER(4)
+);
+
+CREATE TABLE COURSE(
+    COURSENO NUMBER PRIMARY KEY,
+    CNAME VARCHAR2(30),
+    DEPT VARCHAR2(20)
+);
+
+CREATE TABLE TEXT(
+    BOOK_ISBN NUMBER PRIMARY KEY,
+    BOOK_TITLE VARCHAR2(50),
+    PUBLISHER VARCHAR2(30),
+    AUTHOR VARCHAR2(30)
+);
+
+CREATE TABLE ENROLL(
+    REGNO VARCHAR2(10),
+    COURSENO NUMBER,
+    SEM NUMBER,
+    MARKS NUMBER(3),
+
+    PRIMARY KEY(REGNO,COURSENO,SEM),
+
+    FOREIGN KEY(REGNO)
+    REFERENCES STUDENT(REGNO),
+
+    FOREIGN KEY(COURSENO)
+    REFERENCES COURSE(COURSENO)
+);
+
+CREATE TABLE BOOK_ADAPTION(
+    COURSENO NUMBER,
+    SEM NUMBER,
+    BOOK_ISBN NUMBER,
+
+    PRIMARY KEY(COURSENO,SEM,BOOK_ISBN),
+
+    FOREIGN KEY(COURSENO)
+    REFERENCES COURSE(COURSENO),
+
+    FOREIGN KEY(BOOK_ISBN)
+    REFERENCES TEXT(BOOK_ISBN)
+);
+
+==========================================================
+ii) INSERT RECORDS (DML)
+==========================================================
+
+---------------------
+STUDENT
+---------------------
+
+INSERT INTO STUDENT VALUES('S101','Amit','CS',2001);
+INSERT INTO STUDENT VALUES('S102','Riya','IT',2000);
+INSERT INTO STUDENT VALUES('S103','Rahul','CS',2002);
+INSERT INTO STUDENT VALUES('S104','Sneha','ECE',2001);
+INSERT INTO STUDENT VALUES('S105','Arjun','CS',2000);
+
+INSERT INTO STUDENT
+VALUES(
+    '&REGNO',
+    '&NAME',
+    '&MAJOR',
+    &BDATE
+);
+
+---------------------
+COURSE
+---------------------
+
+INSERT INTO COURSE VALUES(1,'DBMS','CS');
+INSERT INTO COURSE VALUES(2,'OS','CS');
+INSERT INTO COURSE VALUES(3,'Networks','IT');
+INSERT INTO COURSE VALUES(4,'Signals','ECE');
+INSERT INTO COURSE VALUES(5,'Algorithms','CS');
+
+INSERT INTO COURSE
+VALUES(
+    &COURSENO,
+    '&CNAME',
+    '&DEPT'
+);
+
+---------------------
+TEXT
+---------------------
+
+INSERT INTO TEXT VALUES(111,'Database System Concepts','McGrawHill','Korth');
+
+INSERT INTO TEXT VALUES(222,'Operating System Principles','Wiley',
+'Silberschatz');
+
+INSERT INTO TEXT VALUES(333,'Computer Networks','Pearson',
+'Tanenbaum');
+
+INSERT INTO TEXT VALUES(444,'Signals and Systems','Oxford',
+'Oppenheim');
+
+INSERT INTO TEXT VALUES(555,'Introduction to Algorithms',
+'Pearson','Cormen');
+
+INSERT INTO TEXT VALUES(666,'Advanced DBMS',
+'Pearson','Elmasri');
+
+
+INSERT INTO TEXT
+VALUES(
+    &BOOK_ISBN,
+    '&BOOK_TITLE',
+    '&PUBLISHER',
+    '&AUTHOR'
+);
+---------------------
+ENROLL
+---------------------
+
+INSERT INTO ENROLL VALUES('S101',1,1,85);
+INSERT INTO ENROLL VALUES('S102',3,1,78);
+INSERT INTO ENROLL VALUES('S103',2,1,88);
+INSERT INTO ENROLL VALUES('S104',4,1,90);
+INSERT INTO ENROLL VALUES('S105',5,1,92);
+
+
+INSERT INTO ENROLL
+VALUES(
+    '&REGNO',
+    &COURSENO,
+    &SEM,
+    &MARKS
+);
+---------------------
+BOOK_ADAPTION
+---------------------
+
+INSERT INTO BOOK_ADAPTION VALUES(1,1,111);
+INSERT INTO BOOK_ADAPTION VALUES(2,1,222);
+INSERT INTO BOOK_ADAPTION VALUES(3,1,333);
+INSERT INTO BOOK_ADAPTION VALUES(4,1,444);
+INSERT INTO BOOK_ADAPTION VALUES(5,1,555);
+INSERT INTO BOOK_ADAPTION VALUES(1,1,555);
+INSERT INTO BOOK_ADAPTION VALUES(2,1,111);
+INSERT INTO BOOK_ADAPTION VALUES(1,1,666);
+
+
+INSERT INTO BOOK_ADAPTION
+VALUES(
+    &COURSENO,
+    &SEM,
+    &BOOK_ISBN
+);
+==========================================================
+iii) Add a new textbook and adopt it for a department
+==========================================================
+
+INSERT INTO TEXT
+VALUES(777,'Machine Learning','Pearson','Tom Mitchell');
+
+INSERT INTO BOOK_ADAPTION
+VALUES(5,1,777);
+
+==========================================================
+iv) List textbooks in alphabetical order for CS courses
+using more than two books
+==========================================================
+
+SELECT DISTINCT T.BOOK_TITLE
+FROM TEXT T
+JOIN BOOK_ADAPTION BA
+ON T.BOOK_ISBN=BA.BOOK_ISBN
+JOIN COURSE C
+ON BA.COURSENO=C.COURSENO
+WHERE C.DEPT='CS'
+AND BA.COURSENO IN
+(
+SELECT COURSENO
+FROM BOOK_ADAPTION
+GROUP BY COURSENO
+HAVING COUNT(BOOK_ISBN)>2
+)
+ORDER BY T.BOOK_TITLE;
+
+==========================================================
+v) List departments that have all adopted books
+published by a specific publisher (Example: Pearson)
+==========================================================
+
+SELECT DISTINCT C.DEPT
+FROM COURSE C
+JOIN BOOK_ADAPTION BA
+ON C.COURSENO=BA.COURSENO
+JOIN TEXT T
+ON BA.BOOK_ISBN=T.BOOK_ISBN
+GROUP BY C.DEPT
+HAVING COUNT(*)=
+COUNT(CASE WHEN T.PUBLISHER='Pearson' THEN 1 END);
+
+==========================================================
+COMMIT;
+
+COMMIT;
+
+==========================================================

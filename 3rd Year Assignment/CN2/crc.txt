@@ -1,0 +1,838 @@
+I'll explain the **CRC Codeword Generation (Q6)** and **CRC Error Detection (Q7)** line by line in simple language. First, let's understand the idea behind CRC.
+
+---
+
+# What is CRC?
+
+**CRC (Cyclic Redundancy Check)** is an error detection technique.
+
+### Sender
+
+* Takes the original data.
+* Divides it by a binary divisor using **modulo-2 division (XOR division)**.
+* The remainder is called the **CRC bits**.
+* Appends the CRC bits to the original data.
+* Sends the **codeword**.
+
+### Receiver
+
+* Divides the received codeword by the same divisor.
+* If the remainder is **000...0**, there is **no error**.
+* Otherwise, an **error is detected**.
+
+---
+
+# Q6. CRC Codeword Generation (First Program)
+
+Example:
+
+```
+Data = 1001
+Divisor = 1011
+```
+
+---
+
+## Step 1
+
+```python
+def xor(a, b):
+```
+
+Defines a function that performs **XOR** between two binary strings.
+
+Example
+
+```
+1011
+1100
+----
+0111
+```
+
+---
+
+## Step 2
+
+```python
+result = ""
+```
+
+Stores the XOR result.
+
+Initially
+
+```
+result = ""
+```
+
+---
+
+## Step 3
+
+```python
+for i in range(1, len(b)):
+```
+
+Starts from index **1**, not **0**.
+
+Why?
+
+Because after every division step, the leftmost bit is discarded (just like long division).
+
+Example
+
+```
+1101
+^^^^
+ignore first bit
+```
+
+---
+
+## Step 4
+
+```python
+if a[i] == b[i]:
+    result += "0"
+else:
+    result += "1"
+```
+
+This performs XOR.
+
+Remember XOR:
+
+| A | B | Result |
+| - | - | ------ |
+| 0 | 0 | 0      |
+| 0 | 1 | 1      |
+| 1 | 0 | 1      |
+| 1 | 1 | 0      |
+
+Example
+
+```
+1011
+1100
+```
+
+Comparison
+
+```
+0=0
+
+1≠0
+
+1≠0
+```
+
+Result
+
+```
+011
+```
+
+---
+
+## Step 5
+
+```python
+return result
+```
+
+Returns the XOR result.
+
+---
+
+## Step 6
+
+```python
+data = "1001"
+```
+
+Original message.
+
+---
+
+## Step 7
+
+```python
+divisor = "1011"
+```
+
+Generator polynomial.
+
+---
+
+## Step 8
+
+```python
+temp = data + "0"*(len(divisor)-1)
+```
+
+Append zeros equal to
+
+```
+(divisor length − 1)
+```
+
+Here
+
+```
+Divisor length = 4
+```
+
+Append
+
+```
+3 zeros
+```
+
+Result
+
+```
+1001
+
+↓
+
+1001000
+```
+
+These zeros reserve space for CRC bits.
+
+> **Note:** Your code has a typo:
+>
+> ```python
+> temp = data + "0"*(len(divisor)-1)a
+> ```
+>
+> The extra `a` should be removed:
+>
+> ```python
+> temp = data + "0"*(len(divisor)-1)
+> ```
+
+---
+
+## Step 9
+
+```python
+pick = len(divisor)
+```
+
+How many bits to consider initially.
+
+```
+pick = 4
+```
+
+---
+
+## Step 10
+
+```python
+tmp = temp[:pick]
+```
+
+Take first 4 bits.
+
+```
+temp
+
+1001000
+
+↓
+
+tmp=1001
+```
+
+---
+
+# Main Division
+
+---
+
+## Step 11
+
+```python
+while pick < len(temp):
+```
+
+Continue until all bits are processed.
+
+---
+
+## Step 12
+
+```python
+if tmp[0]=='1':
+```
+
+If the first bit is 1,
+
+divide using the divisor.
+
+---
+
+## Step 13
+
+```python
+tmp = xor(divisor,tmp)+temp[pick]
+```
+
+Perform XOR with divisor.
+
+Then bring down the next bit.
+
+Exactly like decimal long division.
+
+---
+
+Example
+
+```
+tmp
+
+1001
+
+divisor
+
+1011
+```
+
+XOR
+
+```
+001
+```
+
+Bring next bit
+
+```
+0010
+```
+
+---
+
+## Step 14
+
+```python
+else:
+```
+
+If first bit is
+
+```
+0
+```
+
+there is no actual division.
+
+So XOR with
+
+```
+0000
+```
+
+instead.
+
+---
+
+## Step 15
+
+```python
+tmp = xor("0"*pick,tmp)+temp[pick]
+```
+
+Creates
+
+```
+0000
+```
+
+and XORs with tmp.
+
+This simply shifts the bits.
+
+---
+
+## Step 16
+
+```python
+pick+=1
+```
+
+Move to next bit.
+
+---
+
+# Final Division
+
+After loop finishes
+
+---
+
+## Step 17
+
+```python
+if tmp[0]=='1':
+```
+
+One last XOR.
+
+---
+
+## Step 18
+
+```python
+tmp=xor(divisor,tmp)
+```
+
+Final XOR.
+
+---
+
+## Step 19
+
+```python
+else:
+    tmp=xor("0"*pick,tmp)
+```
+
+Otherwise XOR with zeros.
+
+---
+
+## Step 20
+
+```python
+remainder=tmp
+```
+
+This remainder is the CRC.
+
+Suppose
+
+```
+110
+```
+
+---
+
+## Step 21
+
+```python
+codeword=data+remainder
+```
+
+Append CRC.
+
+Example
+
+```
+Data
+
+1001
+
+CRC
+
+110
+
+↓
+
+1001110
+```
+
+---
+
+## Step 22
+
+```python
+print("CRC:",remainder)
+```
+
+Displays CRC.
+
+---
+
+## Step 23
+
+```python
+print("Codeword:",codeword)
+```
+
+Displays transmitted message.
+
+---
+
+# Q6 (User Input Version)
+
+This version performs the same algorithm but in a simpler way.
+
+---
+
+## Step 1
+
+```python
+data=input("Enter Dataword:")
+```
+
+Input data.
+
+---
+
+## Step 2
+
+```python
+divisor=input("Enter Divisor:")
+```
+
+Input generator.
+
+---
+
+## Step 3
+
+```python
+temp=list(data+"0"*(len(divisor)-1))
+```
+
+Append zeros and convert to list.
+
+Example
+
+```
+1001
+
+↓
+
+1001000
+
+↓
+
+['1','0','0','1','0','0','0']
+```
+
+Using a list allows modifying bits directly.
+
+---
+
+## Step 4
+
+```python
+for i in range(len(data)):
+```
+
+Visit each data bit.
+
+---
+
+## Step 5
+
+```python
+if temp[i]=='1':
+```
+
+Only divide if current bit is 1.
+
+---
+
+## Step 6
+
+```python
+for j in range(len(divisor)):
+```
+
+Visit every divisor bit.
+
+---
+
+## Step 7
+
+```python
+if temp[i+j]==divisor[j]:
+    temp[i+j]='0'
+else:
+    temp[i+j]='1'
+```
+
+This performs XOR manually.
+
+Same bits
+
+```
+0 0
+
+↓
+
+0
+```
+
+Different bits
+
+```
+1 0
+
+↓
+
+1
+```
+
+---
+
+## Step 8
+
+```python
+crc="".join(temp[-(len(divisor)-1):])
+```
+
+Take last
+
+```
+3
+```
+
+bits.
+
+Those are the CRC.
+
+---
+
+## Step 9
+
+```python
+codeword=data+crc
+```
+
+Append CRC.
+
+---
+
+## Step 10
+
+```python
+print("CRC Bits:",crc)
+print("Codeword:",codeword)
+```
+
+Print result.
+
+---
+
+# Q7. CRC Error Detection
+
+Receiver gets
+
+```
+1001110
+```
+
+---
+
+## Step 1
+
+```python
+def xor(a,b):
+```
+
+Same XOR function.
+
+---
+
+## Step 2
+
+```python
+data="1001010"
+```
+
+Received codeword.
+
+---
+
+## Step 3
+
+```python
+divisor="1011"
+```
+
+Same divisor.
+
+---
+
+## Step 4
+
+```python
+pick=len(divisor)
+```
+
+Take 4 bits initially.
+
+---
+
+## Step 5
+
+```python
+tmp=data[:pick]
+```
+
+First four bits.
+
+---
+
+## Step 6
+
+```python
+while pick<len(data):
+```
+
+Perform modulo-2 division.
+
+---
+
+## Step 7
+
+```python
+if tmp[0]=='1':
+```
+
+Divide by divisor.
+
+---
+
+## Step 8
+
+```python
+tmp=xor(divisor,tmp)+data[pick]
+```
+
+Perform XOR.
+
+Bring next bit.
+
+---
+
+## Step 9
+
+```python
+else:
+```
+
+Otherwise XOR with zeros.
+
+---
+
+## Step 10
+
+```python
+pick+=1
+```
+
+Move forward.
+
+---
+
+## Step 11
+
+Final XOR after loop.
+
+Exactly same as sender.
+
+---
+
+## Step 12
+
+```python
+print("Remainder:",tmp)
+```
+
+Print remainder.
+
+---
+
+## Step 13
+
+```python
+if "1" in tmp:
+```
+
+If any bit is 1,
+
+Example
+
+```
+001
+
+contains 1
+
+↓
+
+Error
+```
+
+---
+
+## Step 14
+
+```python
+print("Error Detected")
+```
+
+CRC failed.
+
+---
+
+## Step 15
+
+```python
+else:
+```
+
+Otherwise
+
+```
+000
+```
+
+---
+
+## Step 16
+
+```python
+print("No Error")
+```
+
+No transmission error.
+
+---
+
+# Q7 (User Input Version)
+
+This version uses the same logic but modifies the received codeword directly.
+
+### Key steps:
+
+1. Read the received **codeword** and **divisor**.
+2. Convert the codeword into a list so bits can be changed.
+3. For each bit:
+
+   * If it is `1`, XOR the divisor with that portion of the codeword.
+4. After all XOR operations, the **last (divisor length − 1)** bits are the remainder:
+
+   ```python
+   remainder = "".join(temp[-(len(divisor)-1):])
+   ```
+5. If the remainder is all zeros, print **"No Error"**; otherwise print **"Error Detected"**.
+
+---
+
+# Difference Between the Two CRC Implementations
+
+| First Version                                   | Second Version                                       |
+| ----------------------------------------------- | ---------------------------------------------------- |
+| Uses a separate `xor()` function                | Performs XOR directly inside nested loops            |
+| Mimics the mathematical long division algorithm | Simpler and easier to understand for beginners       |
+| Uses strings during division                    | Converts the codeword to a list for in-place updates |
+| More common in textbooks                        | More common in lab assignments                       |
+
+Both implementations produce the same CRC bits and detect errors in the same way; they just implement the XOR division differently.

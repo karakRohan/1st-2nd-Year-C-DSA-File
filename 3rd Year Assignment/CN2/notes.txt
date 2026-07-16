@@ -1,0 +1,295 @@
+===========================================================
+        COMPUTER NETWORKS LAB VIVA NOTES
+===========================================================
+
+1. hostname
+-----------------------------------------------------------
+Definition:
+Displays the name of the current computer on the network.
+
+Syntax:
+hostname
+
+Use:
+Used to identify the computer name in a network.
+
+Example:
+hostname
+
+Output:
+DESKTOP-ABC123
+
+-----------------------------------------------------------
+
+2. getmac
+-----------------------------------------------------------
+Definition:
+Displays the MAC (Media Access Control) address of all network adapters.
+
+Syntax:
+getmac
+
+Use:
+Used to find the physical address of the network interface card (NIC).
+
+Example:
+getmac
+
+Output:
+00-1A-2B-3C-4D-5E
+
+-----------------------------------------------------------
+
+3. netstat
+-----------------------------------------------------------
+Definition:
+Displays all active network connections and network statistics.
+
+Syntax:
+netstat
+
+Use:
+Used to check active TCP/UDP connections.
+
+Example:
+netstat
+
+-----------------------------------------------------------
+
+4. netstat -a
+-----------------------------------------------------------
+Definition:
+Displays all active connections and listening ports.
+
+Syntax:
+netstat -a
+
+Use:
+Used to view all open ports and active connections.
+
+Example:
+netstat -a
+
+-----------------------------------------------------------
+
+5. netstat -sp udp
+-----------------------------------------------------------
+Definition:
+Displays UDP protocol statistics.
+
+Syntax:
+netstat -sp udp
+
+Use:
+Shows the number of UDP packets sent, received, and errors.
+
+Example:
+netstat -sp udp
+
+-----------------------------------------------------------
+
+6. netstat -sp tcp
+-----------------------------------------------------------
+Definition:
+Displays TCP protocol statistics.
+
+Syntax:
+netstat -sp tcp
+
+Use:
+Shows TCP packet statistics such as sent, received, retransmissions, and errors.
+
+Example:
+netstat -sp tcp
+
+-----------------------------------------------------------
+
+7. ipconfig
+-----------------------------------------------------------
+Definition:
+Displays the IP configuration of the computer.
+
+Syntax:
+ipconfig
+
+Use:
+Shows the IPv4 Address, Subnet Mask, and Default Gateway.
+
+Example:
+ipconfig
+
+-----------------------------------------------------------
+
+8. ipconfig /all
+-----------------------------------------------------------
+Definition:
+Displays detailed information about all network adapters.
+
+Syntax:
+ipconfig /all
+
+Use:
+Shows Host Name, MAC Address, DHCP, DNS Server, IPv4, IPv6, Gateway, etc.
+
+Example:
+ipconfig /all
+
+-----------------------------------------------------------
+
+9. ping
+-----------------------------------------------------------
+Definition:
+Checks whether another computer or website is reachable.
+
+Syntax:
+ping google.com
+
+or
+
+ping 8.8.8.8
+
+Use:
+Sends ICMP Echo Request packets to test network connectivity.
+
+-----------------------------------------------------------
+
+10. ping -t
+-----------------------------------------------------------
+Definition:
+Continuously sends ping requests until stopped manually.
+
+Syntax:
+ping -t google.com
+
+Stop:
+Ctrl + C
+
+Use:
+Used to continuously monitor the network connection.
+
+-----------------------------------------------------------
+
+11. tracert
+-----------------------------------------------------------
+Definition:
+Displays the path (route) taken by packets from the source to the destination.
+
+Syntax:
+tracert google.com
+
+Use:
+Shows every router (hop) between the source and destination.
+
+-----------------------------------------------------------
+
+12. tracert -h 50
+-----------------------------------------------------------
+Definition:
+Limits the maximum number of hops to 50 while tracing the route.
+
+Syntax:
+tracert -h 50 google.com
+
+Use:
+Used when a larger hop count is required.
+
+===========================================================
+                IMPORTANT VIVA QUESTIONS
+===========================================================
+
+Q1. What is an IP Address?
+Answer:
+An IP Address is a logical address that uniquely identifies a device on a network.
+
+-----------------------------------------------------------
+
+Q2. What is a MAC Address?
+Answer:
+A MAC Address is the unique physical address assigned to a Network Interface Card (NIC).
+
+-----------------------------------------------------------
+
+Q3. Difference between IP Address and MAC Address
+
+IP Address
+• Logical Address
+• Layer 3 (Network Layer)
+• Can change
+
+MAC Address
+• Physical Address
+• Layer 2 (Data Link Layer)
+• Permanent
+
+-----------------------------------------------------------
+
+Q4. What is Ping?
+Answer:
+Ping is a network utility that checks connectivity between two devices using the ICMP protocol.
+
+-----------------------------------------------------------
+
+Q5. What is Tracert?
+Answer:
+Tracert is a command used to display the route taken by packets from the source to the destination.
+
+-----------------------------------------------------------
+
+Q6. What is Netstat?
+Answer:
+Netstat is a command used to display active network connections, listening ports, and network statistics.
+
+-----------------------------------------------------------
+
+Q7. What is Hostname?
+Answer:
+Hostname is the unique name assigned to a computer on a network.
+
+-----------------------------------------------------------
+
+Q8. What is the full form of MAC?
+Answer:
+Media Access Control
+
+-----------------------------------------------------------
+
+Q9. What is the full form of IP?
+Answer:
+Internet Protocol
+
+-----------------------------------------------------------
+
+Q10. Which protocol does Ping use?
+Answer:
+ICMP (Internet Control Message Protocol)
+
+-----------------------------------------------------------
+
+Q11. Which OSI layer does IP work on?
+Answer:
+Network Layer (Layer 3)
+
+-----------------------------------------------------------
+
+Q12. Which OSI layer does MAC work on?
+Answer:
+Data Link Layer (Layer 2)
+
+===========================================================
+              QUICK ONE-LINE REVISION
+===========================================================
+
+hostname        → Displays computer name.
+getmac          → Displays MAC address.
+netstat         → Shows active network connections.
+netstat -a      → Shows all active and listening ports.
+netstat -sp udp → Displays UDP statistics.
+netstat -sp tcp → Displays TCP statistics.
+ipconfig        → Shows IP configuration.
+ipconfig /all   → Shows detailed network configuration.
+ping            → Checks network connectivity.
+ping -t         → Continuous ping until stopped.
+tracert         → Shows route to destination.
+tracert -h 50   → Traces route with maximum 50 hops.
+
+===========================================================

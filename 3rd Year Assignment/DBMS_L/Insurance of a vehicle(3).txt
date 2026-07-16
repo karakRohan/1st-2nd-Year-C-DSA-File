@@ -1,0 +1,133 @@
+Insurance of a vehicle(3)
+
+Data base to manage the insurance of a vehicle. The relations with their respective attributes are
+shown below:
+Person (driver id, name, address)
+Car (regno, model, year)
+Accident (reportno, date, location)
+Owns (driverid, regno)
+Participated (driverid, regno, reportno, damageamount)
+
+Sql query:
+
+i) Create the above tables by properly specifying the primary keys and the foreign keys.
+
+CREATE TABLE PERSON(
+    DRIVER_ID NUMBER PRIMARY KEY,
+    NAME VARCHAR2(30),
+    ADDRESS VARCHAR2(30)
+);
+
+CREATE TABLE CAR(
+    REGNO VARCHAR2(15) PRIMARY KEY,
+    MODEL VARCHAR2(30),
+    YEAR NUMBER(4)
+);
+
+CREATE TABLE ACCIDENT(
+    REPORTNO NUMBER PRIMARY KEY,
+    ACC_DATE DATE,
+    LOCATION VARCHAR2(30)
+);
+
+CREATE TABLE OWNS(
+    DRIVER_ID NUMBER,
+    REGNO VARCHAR2(15),
+
+    PRIMARY KEY(DRIVER_ID,REGNO),
+
+    FOREIGN KEY(DRIVER_ID)
+    REFERENCES PERSON(DRIVER_ID),
+
+    FOREIGN KEY(REGNO)
+    REFERENCES CAR(REGNO)
+);
+
+CREATE TABLE PARTICIPATED(
+    DRIVER_ID NUMBER,
+    REGNO VARCHAR2(15),
+    REPORTNO NUMBER,
+    DAMAGEAMOUNT NUMBER(10,2),
+
+    PRIMARY KEY(DRIVER_ID,REGNO,REPORTNO),
+
+    FOREIGN KEY(DRIVER_ID)
+    REFERENCES PERSON(DRIVER_ID),
+
+    FOREIGN KEY(REGNO)
+    REFERENCES CAR(REGNO),
+
+    FOREIGN KEY(REPORTNO)
+    REFERENCES ACCIDENT(REPORTNO)
+);
+
+ii) Enter at least five tuples for each relation.
+INSERT INTO PERSON
+VALUES(
+    &DRIVER_ID,
+    '&NAME',
+    '&ADDRESS'
+);
+
+INSERT INTO CAR
+VALUES(
+    '&REGNO',
+    '&MODEL',
+    &YEAR
+);
+
+INSERT INTO ACCIDENT
+VALUES(
+    &REPORTNO,
+    TO_DATE('&ACC_DATE','DD-MM-YYYY'),
+    '&LOCATION'
+);
+
+INSERT INTO OWNS
+VALUES(
+    &DRIVER_ID,
+    '&REGNO'
+);
+
+iii) Query to update the damage amount for the car with a specific register number in the
+accident with report number between 1 & 200.
+
+UPDATE PARTICIPATED
+SET DAMAGEAMOUNT = 30000
+WHERE REGNO='WB01A1234'
+AND REPORTNO BETWEEN 1 AND 200;
+
+User Input Version
+UPDATE PARTICIPATED
+SET DAMAGEAMOUNT=&NEW_DAMAGE
+WHERE REGNO='&REGNO'
+AND REPORTNO BETWEEN 1 AND 200;
+
+iv) Query to find the total number of people who owned the cars that were involved in
+accidents in 2002
+
+SELECT COUNT(DISTINCT O.DRIVER_ID) AS TOTAL_PEOPLE
+FROM OWNS O
+JOIN PARTICIPATED P
+ON O.DRIVER_ID=P.DRIVER_ID
+AND O.REGNO=P.REGNO
+JOIN ACCIDENT A
+ON P.REPORTNO=A.REPORTNO
+WHERE EXTRACT(YEAR FROM A.ACC_DATE)=2002;
+
+
+v) Query to check if a person with a specific driver_id has met with an accident in 2003.
+
+SELECT P.DRIVER_ID,
+       PE.NAME,
+       A.REPORTNO,
+       A.ACC_DATE
+FROM PARTICIPATED P
+JOIN ACCIDENT A
+ON P.REPORTNO=A.REPORTNO
+JOIN PERSON PE
+ON P.DRIVER_ID=PE.DRIVER_ID
+WHERE P.DRIVER_ID=&DRIVER_ID
+AND EXTRACT(YEAR FROM A.ACC_DATE)=2003;
+
+

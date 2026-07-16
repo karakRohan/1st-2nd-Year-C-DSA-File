@@ -1,0 +1,103 @@
+Problem 1
+
+
+
+Write down the required DDL and DML instructions based on the following relation given
+
+below:
+
+
+
+PATIENT\_DATA (P\_ID: varchar(10), P\_NAME : char(20), P\_DOB: date, P\_AILMENT :
+
+varchar(10), P\_BILL: number(10,2), P\_CONTACT : varchar(20), P\_ADDR :varchar(20))
+
+Works to be done on the above Relations :--
+
+
+
+
+
+P\_ID   P\_NAME        P\_DOB        P\_AILMENT   P\_BILL   P\_CONTACT    P\_ADDR
+
+\----------------------------------------------------------------------------
+
+P001   Amit Kumar    12-Jun-1950  Diabetes    15000    9876543210   Kolkata
+
+P002   Suman Roy     23-Nov-1985  Heart       25000    8765432109   Delhi
+
+P003   Rita Sen      11-Sep-1960  Asthma      18000    7654321098   Mumbai
+
+P004   Rahul Das     05-Jul-1948  Heart       30000    6543210987   Kolkata
+
+P005   Meena Gupta   30-Mar-1989  Cancer      22000    5432109876   Bangalore
+
+
+
+
+
+**i. Create all the relations and insert at least five records in each table.**
+
+INSERT INTO PATIENT_DATA
+VALUES(
+    '&P_ID',
+    '&P_NAME',
+    TO_DATE('&P_DOB','DD-MON-YYYY'),
+    '&P_AILMENT',
+    &P_BILL,
+    '&P_CONTACT',
+    '&P_ADDR'
+);
+
+
+
+**ii. Find all the existing information in the table.**
+
+SELECT * FROM PATIENT_DATA;
+
+
+
+**iii. Find all the patients who can avail senior citizen discount.**
+
+SELECT *
+FROM PATIENT_DATA
+WHERE MONTHS_BETWEEN(SYSDATE, P_DOB)/12 >= 60;
+
+
+
+
+**iv. Find all the patients who have heart ailment and are from kolkata.**
+
+SELECT *
+FROM PATIENT_DATA
+WHERE P_AILMENT='Heart'
+AND P_ADDR='Kolkata';
+
+
+
+
+
+**v. Find id, name, bill of all the patients who have a bill of more than Rs. 20000/- and are from outside kolkata.**
+
+SELECT P_ID, P_NAME, P_BILL
+FROM PATIENT_DATA
+WHERE P_BILL > 20000
+AND P_ADDR <> 'Kolkata';
+
+
+
+**vi. Find all the patients who were born between 1980 and 1990.**
+
+SELECT *
+FROM PATIENT_DATA
+WHERE P_DOB BETWEEN TO_DATE('01-JAN-1980','DD-MON-YYYY')
+AND TO_DATE('31-DEC-1990','DD-MON-YYYY');
+
+
+**vii. Find all the patients who have a contact person in kolkata.**
+
+SELECT *
+FROM PATIENT_DATA
+WHERE P_ADDR='Kolkata';
+
+

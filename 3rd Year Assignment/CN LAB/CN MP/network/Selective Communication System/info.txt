@@ -1,0 +1,4 @@
+To design and implement a selective communication system using TCP.
+This is usually an extension of the multi-client system. Here, the server does not send messages to every
+connected client. Instead, it sends a message to a specific selected client.
+Aim: To implement a selective communication system using TCP.

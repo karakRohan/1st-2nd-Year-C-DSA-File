@@ -1,0 +1,59 @@
+Q6. CRC Codeword Generation
+
+def xor(a, b):
+    result = ""
+    for i in range(1, len(b)):
+        if a[i] == b[i]:
+            result += "0"
+        else:
+            result += "1"
+    return result
+
+data = "1001"
+divisor = "1011"
+
+temp = data + "0"*(len(divisor)-1)
+
+pick = len(divisor)
+tmp = temp[:pick]
+
+while pick < len(temp):
+    if tmp[0] == '1':
+        tmp = xor(divisor, tmp) + temp[pick]
+    else:
+        tmp = xor("0"*pick, tmp) + temp[pick]
+    pick += 1
+
+if tmp[0] == '1':
+    tmp = xor(divisor, tmp)
+else:
+    tmp = xor("0"*pick, tmp)
+
+remainder = tmp
+codeword = data + remainder
+
+print("CRC:", remainder)
+print("Codeword:", codeword)
+
+
+Q6. CRC Codeword Generation --- BY TAKING USER INPUT 
+
+
+data = input("Enter Dataword: ")
+divisor = input("Enter Divisor: ")
+
+temp = list(data + "0" * (len(divisor) - 1))
+
+for i in range(len(data)):
+    if temp[i] == '1':
+        for j in range(len(divisor)):
+            if temp[i + j] == divisor[j]:
+                temp[i + j] = '0'
+            else:
+                temp[i + j] = '1'
+
+crc = "".join(temp[-(len(divisor)-1):])
+codeword = data + crc
+
+print("CRC Bits :", crc)
+print("Codeword :", codeword)

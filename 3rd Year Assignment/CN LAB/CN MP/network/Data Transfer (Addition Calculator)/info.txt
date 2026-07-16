@@ -1,0 +1,5 @@
+To design and implement a client–server application using TCP.
+This is very close to the first one, but it gives more importance to actual data transfer.
+Aim: To actual data transfer between one client and one server.
+The program may send:
+ A string, number, file, command, record.

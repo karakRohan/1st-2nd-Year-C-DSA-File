@@ -1,0 +1,4 @@
+To design and implement a chat application using TCP.
+A chat application is more interactive. Here, the client and server do not just send one message and stop. They
+exchange messages repeatedly.
+Aim: To exchange messages repeatedly using a TCP chat application between one server and one client.

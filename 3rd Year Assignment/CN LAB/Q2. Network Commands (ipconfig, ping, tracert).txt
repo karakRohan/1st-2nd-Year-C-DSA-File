@@ -1,0 +1,22 @@
+Q2. Network Commands (ipconfig, ping, tracert)
+
+
+import os
+
+print("1. IP Address")
+os.system("ipconfig")
+
+print("\n2. Full IP Information")
+os.system("ipconfig /all")
+
+print("\n3. Ping Google")
+os.system("ping google.com")
+
+print("\n4. Continuous Ping (Press Ctrl+C to stop)")
+os.system("ping -t google.com")
+
+print("\n5. Traceroute")
+os.system("tracert google.com")
+
+print("\n6. Traceroute (Maximum 50 hops)")
+os.system("tracert -h 50 google.com")

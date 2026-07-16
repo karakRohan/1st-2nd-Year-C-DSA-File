@@ -1,0 +1,251 @@
+Customer Order
+               DBMS LAB – PROBLEM 5
+==========================================================
+
+SCHEMA
+
+CUSTOMER(CustNo, CName, City)
+
+ORDERS(OrderNo, ODate, CustNo, Ord_Amt)
+
+ORDER_ITEM(OrderNo, ItemNo, Qty)
+
+ITEM(ItemNo, Unit_Price)
+
+SHIPMENT(OrderNo, WarehouseNo, Ship_Date)
+
+WAREHOUSE(WarehouseNo, City)
+
+==========================================================
+i) CREATE TABLES (DDL)
+==========================================================
+
+CREATE TABLE CUSTOMER(
+    CUSTNO NUMBER PRIMARY KEY,
+    CNAME VARCHAR2(30),
+    CITY VARCHAR2(30)
+);
+
+CREATE TABLE ORDERS(
+    ORDERNO NUMBER PRIMARY KEY,
+    ODATE DATE,
+    CUSTNO NUMBER,
+    ORD_AMT NUMBER(10,2),
+
+    FOREIGN KEY(CUSTNO)
+    REFERENCES CUSTOMER(CUSTNO)
+);
+
+CREATE TABLE ITEM(
+    ITEMNO NUMBER PRIMARY KEY,
+    UNIT_PRICE NUMBER(10,2)
+);
+
+CREATE TABLE ORDER_ITEM(
+    ORDERNO NUMBER,
+    ITEMNO NUMBER,
+    QTY NUMBER,
+
+    PRIMARY KEY(ORDERNO,ITEMNO),
+
+    FOREIGN KEY(ORDERNO)
+    REFERENCES ORDERS(ORDERNO),
+
+    FOREIGN KEY(ITEMNO)
+    REFERENCES ITEM(ITEMNO)
+);
+
+CREATE TABLE WAREHOUSE(
+    WAREHOUSENO NUMBER PRIMARY KEY,
+    CITY VARCHAR2(30)
+);
+
+CREATE TABLE SHIPMENT(
+    ORDERNO NUMBER,
+    WAREHOUSENO NUMBER,
+    SHIP_DATE DATE,
+
+    PRIMARY KEY(ORDERNO,WAREHOUSENO),
+
+    FOREIGN KEY(ORDERNO)
+    REFERENCES ORDERS(ORDERNO),
+
+    FOREIGN KEY(WAREHOUSENO)
+    REFERENCES WAREHOUSE(WAREHOUSENO)
+);
+
+==========================================================
+ii) INSERT RECORDS (USER INPUT)
+==========================================================
+
+----------------------------
+CUSTOMER
+----------------------------
+
+INSERT INTO CUSTOMER
+VALUES(
+&CUSTNO,
+'&CNAME',
+'&CITY'
+);
+
+Example Input
+
+Enter value for CUSTNO : 101
+Enter value for CNAME  : Amit
+Enter value for CITY   : Kolkata
+
+----------------------------------------------------------
+
+----------------------------
+ORDERS
+----------------------------
+
+INSERT INTO ORDERS
+VALUES(
+&ORDERNO,
+TO_DATE('&ODATE','DD-MM-YYYY'),
+&CUSTNO,
+&ORD_AMT
+);
+
+Example Input
+
+Enter value for ORDERNO : 1001
+Enter value for ODATE   : 15-05-2024
+Enter value for CUSTNO  : 101
+Enter value for ORD_AMT : 25000
+
+----------------------------------------------------------
+
+----------------------------
+ITEM
+----------------------------
+
+INSERT INTO ITEM
+VALUES(
+&ITEMNO,
+&UNIT_PRICE
+);
+
+Example Input
+
+Enter value for ITEMNO     : 10
+Enter value for UNIT_PRICE : 1500
+
+----------------------------------------------------------
+
+----------------------------
+ORDER_ITEM
+----------------------------
+
+INSERT INTO ORDER_ITEM
+VALUES(
+&ORDERNO,
+&ITEMNO,
+&QTY
+);
+
+Example Input
+
+Enter value for ORDERNO : 1001
+Enter value for ITEMNO  : 10
+Enter value for QTY     : 5
+
+----------------------------------------------------------
+
+----------------------------
+WAREHOUSE
+----------------------------
+
+INSERT INTO WAREHOUSE
+VALUES(
+&WAREHOUSENO,
+'&CITY'
+);
+
+Example Input
+
+Enter value for WAREHOUSENO : 1
+Enter value for CITY        : Kolkata
+
+----------------------------------------------------------
+
+----------------------------
+SHIPMENT
+----------------------------
+
+INSERT INTO SHIPMENT
+VALUES(
+&ORDERNO,
+&WAREHOUSENO,
+TO_DATE('&SHIP_DATE','DD-MM-YYYY')
+);
+
+Example Input
+
+Enter value for ORDERNO      : 1001
+Enter value for WAREHOUSENO  : 1
+Enter value for SHIP_DATE    : 20-05-2024
+
+==========================================================
+iii) Produce a listing:
+Customer Name, Number of Orders,
+Average Order Amount
+==========================================================
+
+SELECT C.CNAME,
+       COUNT(O.ORDERNO) AS NO_OF_ORDERS,
+       AVG(O.ORD_AMT) AS AVG_ORDER_AMT
+FROM CUSTOMER C
+LEFT JOIN ORDERS O
+ON C.CUSTNO=O.CUSTNO
+GROUP BY C.CNAME;
+
+==========================================================
+iv) List the Order Numbers that were shipped
+from all warehouses located in a specific city
+==========================================================
+
+SELECT DISTINCT S.ORDERNO
+FROM SHIPMENT S
+JOIN WAREHOUSE W
+ON S.WAREHOUSENO=W.WAREHOUSENO
+WHERE W.CITY='&CITY';
+
+Example Input
+
+Enter value for CITY : Kolkata
+
+==========================================================
+v) Delete ItemNo = 10 from ITEM table
+and make ITEMNO NULL in ORDER_ITEM table
+==========================================================
+
+Step 1
+
+ALTER TABLE ORDER_ITEM
+MODIFY ITEMNO NULL;
+
+Step 2
+
+ALTER TABLE ORDER_ITEM
+DROP CONSTRAINT SYS_XXXXXX;
+
+(Note: Replace SYS_XXXXXX with the actual
+Foreign Key constraint name.)
+
+Step 3
+
+UPDATE ORDER_ITEM
+SET ITEMNO=NULL
+WHERE ITEMNO=10;
+
+Step 4
+
+DELETE FROM ITEM
+WHERE ITEMNO=10;
+
+COMMIT;
+
+==========================================================

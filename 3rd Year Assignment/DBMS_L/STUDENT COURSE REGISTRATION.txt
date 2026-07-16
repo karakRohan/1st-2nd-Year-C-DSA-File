@@ -1,0 +1,192 @@
+STUDENT COURSE REGISTRATION
+
+==========================================================
+      B.TECH 3RD YEAR
+STUDENT COURSE REGISTRATION DATABASE USING SQL
+==========================================================
+
+----------------------------------------------------------
+TASK 1 : CREATE TABLES (DDL)
+----------------------------------------------------------
+
+CREATE TABLE STUDENT(
+    STUDENT_ID NUMBER PRIMARY KEY,
+    STUDENT_NAME VARCHAR2(30) NOT NULL,
+    GENDER VARCHAR2(10),
+    DEPARTMENT VARCHAR2(20),
+    EMAIL VARCHAR2(50) UNIQUE
+);
+
+----------------------------------------------------------
+
+CREATE TABLE COURSE(
+    COURSE_ID NUMBER PRIMARY KEY,
+    COURSE_NAME VARCHAR2(40) NOT NULL,
+    CREDITS NUMBER(2)
+);
+
+----------------------------------------------------------
+
+CREATE TABLE ENROLLMENT(
+    ENROLLMENT_ID NUMBER PRIMARY KEY,
+    STUDENT_ID NUMBER,
+    COURSE_ID NUMBER,
+    SEMESTER NUMBER,
+
+    FOREIGN KEY(STUDENT_ID)
+    REFERENCES STUDENT(STUDENT_ID),
+
+    FOREIGN KEY(COURSE_ID)
+    REFERENCES COURSE(COURSE_ID)
+);
+
+==========================================================
+TASK 2 : INSERT RECORDS (USER INPUT)
+==========================================================
+
+-------------------------
+STUDENT
+-------------------------
+
+INSERT INTO STUDENT
+VALUES(
+&STUDENT_ID,
+'&STUDENT_NAME',
+'&GENDER',
+'&DEPARTMENT',
+'&EMAIL'
+);
+
+Example Input
+
+Enter value for STUDENT_ID   : 101
+Enter value for STUDENT_NAME : Amit Kumar
+Enter value for GENDER       : Male
+Enter value for DEPARTMENT   : CSE
+Enter value for EMAIL        : amit@gmail.com
+
+Run the above query 5 times.
+
+----------------------------------------------------------
+
+-------------------------
+COURSE
+-------------------------
+
+INSERT INTO COURSE
+VALUES(
+&COURSE_ID,
+'&COURSE_NAME',
+&CREDITS
+);
+
+Example Input
+
+Enter value for COURSE_ID   : 1
+Enter value for COURSE_NAME : DBMS
+Enter value for CREDITS     : 4
+
+Run the above query 5 times.
+
+----------------------------------------------------------
+
+-------------------------
+ENROLLMENT
+-------------------------
+
+INSERT INTO ENROLLMENT
+VALUES(
+&ENROLLMENT_ID,
+&STUDENT_ID,
+&COURSE_ID,
+&SEMESTER
+);
+
+Example Input
+
+Enter value for ENROLLMENT_ID : 1001
+Enter value for STUDENT_ID    : 101
+Enter value for COURSE_ID     : 1
+Enter value for SEMESTER      : 5
+
+Run the above query 5 times.
+
+==========================================================
+TASK 3 : SQL QUERIES
+==========================================================
+
+----------------------------------------------------------
+1. Display all student records.
+----------------------------------------------------------
+
+SELECT *
+FROM STUDENT;
+
+----------------------------------------------------------
+2. Display students belonging to the CSE department.
+----------------------------------------------------------
+
+SELECT *
+FROM STUDENT
+WHERE DEPARTMENT='CSE';
+
+----------------------------------------------------------
+3. Display all courses with credits greater than 3.
+----------------------------------------------------------
+
+SELECT *
+FROM COURSE
+WHERE CREDITS>3;
+
+----------------------------------------------------------
+4. Display student names along with enrolled course names.
+----------------------------------------------------------
+
+SELECT S.STUDENT_NAME,
+       C.COURSE_NAME
+FROM STUDENT S
+JOIN ENROLLMENT E
+ON S.STUDENT_ID=E.STUDENT_ID
+JOIN COURSE C
+ON E.COURSE_ID=C.COURSE_ID;
+
+----------------------------------------------------------
+5. Count the total number of students.
+----------------------------------------------------------
+
+SELECT COUNT(*) AS TOTAL_STUDENTS
+FROM STUDENT;
+
+----------------------------------------------------------
+6. Find the average course credits.
+----------------------------------------------------------
+
+SELECT AVG(CREDITS) AS AVERAGE_CREDITS
+FROM COURSE;
+
+----------------------------------------------------------
+7. Display students enrolled in more than one course.
+----------------------------------------------------------
+
+SELECT S.STUDENT_NAME
+FROM STUDENT S
+JOIN ENROLLMENT E
+ON S.STUDENT_ID=E.STUDENT_ID
+GROUP BY S.STUDENT_NAME
+HAVING COUNT(E.COURSE_ID)>1;
+
+----------------------------------------------------------
+8. Display the course having the highest credits.
+----------------------------------------------------------
+
+SELECT *
+FROM COURSE
+WHERE CREDITS=
+(
+SELECT MAX(CREDITS)
+FROM COURSE
+);
+
+==========================================================
+COMMIT;
+==========================================================

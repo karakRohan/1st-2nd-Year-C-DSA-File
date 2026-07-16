@@ -1,0 +1,503 @@
+This program creates a **TCP chat application** between a **server** and a **client**. The server is **iterative**, meaning it handles **only one client at a time**.
+
+---
+
+# Server Code (Line by Line)
+
+```python
+import socket
+```
+
+* Imports the **socket** module.
+* It is used for network communication.
+
+---
+
+```python
+server = socket.socket()
+```
+
+* Creates a TCP socket object.
+* Since no arguments are given, it uses:
+
+  * **IPv4 (AF_INET)**
+  * **TCP (SOCK_STREAM)**
+
+Think of a socket as a communication endpoint.
+
+---
+
+```python
+server.bind(("localhost", 5000))
+```
+
+Binds the socket to:
+
+* Host = `"localhost"` (same computer)
+* Port = `5000`
+
+This means the server will listen on port **5000**.
+
+Example:
+
+```
+IP Address : localhost (127.0.0.1)
+
+Port : 5000
+```
+
+---
+
+```python
+server.listen(1)
+```
+
+Starts listening for incoming client connections.
+
+`1` means:
+
+* Only **one client** can wait in the connection queue.
+
+---
+
+```python
+print("Waiting...")
+```
+
+Displays
+
+```
+Waiting...
+```
+
+indicating that the server is ready.
+
+---
+
+```python
+conn, addr = server.accept()
+```
+
+Waits until a client connects.
+
+When a client connects:
+
+* `conn` → socket used to communicate with the client
+* `addr` → client's IP address and port
+
+Example
+
+```
+addr
+
+('127.0.0.1', 51324)
+```
+
+---
+
+```python
+while True:
+```
+
+Runs the chat continuously until someone types **bye**.
+
+---
+
+```python
+msg = conn.recv(1024).decode()
+```
+
+Receives data from the client.
+
+Explanation:
+
+```
+recv(1024)
+```
+
+means receive up to **1024 bytes**.
+
+Received data is in **bytes**.
+
+Example
+
+```
+b'Hello'
+```
+
+---
+
+```python
+.decode()
+```
+
+Converts bytes into a string.
+
+Example
+
+```
+b'Hello'
+
+↓
+
+"Hello"
+```
+
+---
+
+```python
+print("Client:", msg)
+```
+
+Displays
+
+```
+Client: Hello
+```
+
+---
+
+```python
+reply = input("Server: ")
+```
+
+Server types a reply.
+
+Example
+
+```
+Server:
+Hi
+```
+
+---
+
+```python
+conn.send(reply.encode())
+```
+
+Sends the reply to the client.
+
+Before sending,
+
+```
+"Hi"
+```
+
+becomes
+
+```
+b'Hi'
+```
+
+using
+
+```
+encode()
+```
+
+---
+
+```python
+if reply == "bye":
+    break
+```
+
+If the server types
+
+```
+bye
+```
+
+stop chatting.
+
+---
+
+```python
+conn.close()
+```
+
+Closes the connection with the client.
+
+---
+
+```python
+server.close()
+```
+
+Stops the server.
+
+---
+
+# Client Code (Line by Line)
+
+```python
+import socket
+```
+
+Imports the socket module.
+
+---
+
+```python
+client = socket.socket()
+```
+
+Creates a TCP socket.
+
+---
+
+```python
+client.connect(("localhost", 5000))
+```
+
+Connects to
+
+```
+localhost
+
+port 5000
+```
+
+The server must already be running.
+
+---
+
+```python
+while True:
+```
+
+Keeps chatting until **bye**.
+
+---
+
+```python
+msg = input("Client: ")
+```
+
+Client types a message.
+
+Example
+
+```
+Hello
+```
+
+---
+
+```python
+client.send(msg.encode())
+```
+
+Converts the string into bytes and sends it.
+
+Example
+
+```
+Hello
+
+↓
+
+b'Hello'
+```
+
+---
+
+```python
+if msg == "bye":
+    break
+```
+
+If the client types
+
+```
+bye
+```
+
+stop chatting immediately.
+
+---
+
+```python
+reply = client.recv(1024).decode()
+```
+
+Receives the server's reply and converts it into a string.
+
+---
+
+```python
+print("Server:", reply)
+```
+
+Displays
+
+```
+Server: Hi
+```
+
+---
+
+```python
+client.close()
+```
+
+Closes the client socket.
+
+---
+
+# How the Program Works
+
+Suppose:
+
+### Step 1
+
+Run the server first.
+
+Output:
+
+```
+Waiting...
+```
+
+---
+
+### Step 2
+
+Run the client.
+
+The server accepts the connection.
+
+---
+
+### Step 3
+
+Client types
+
+```
+Hello
+```
+
+Client sends
+
+```
+Hello
+```
+
+↓
+
+Server receives
+
+```
+Client: Hello
+```
+
+---
+
+### Step 4
+
+Server types
+
+```
+Hi
+```
+
+↓
+
+Client receives
+
+```
+Server: Hi
+```
+
+---
+
+### Step 5
+
+Conversation continues.
+
+```
+Client: How are you?
+
+Server: Fine
+
+Client: Nice
+
+Server: Good
+```
+
+---
+
+### Step 6
+
+If the client types
+
+```
+bye
+```
+
+The client exits immediately.
+
+If the server types
+
+```
+bye
+```
+
+The server sends `"bye"` to the client and then exits.
+
+---
+
+# Communication Flow
+
+```text
+          TCP Connection
+
++-----------+                     +-----------+
+|  Client   | ------------------> |  Server   |
+|           |   "Hello"           |           |
+|           | <------------------ |           |
+|           |      "Hi"           |           |
+|           | ------------------> |           |
+|           |   "How are you?"    |           |
+|           | <------------------ |           |
+|           |      "Fine"         |           |
++-----------+                     +-----------+
+```
+
+---
+
+# Important Socket Functions
+
+| Function          | Purpose                                   |
+| ----------------- | ----------------------------------------- |
+| `socket.socket()` | Creates a TCP socket                      |
+| `bind()`          | Assigns IP address and port to the server |
+| `listen()`        | Waits for client connections              |
+| `accept()`        | Accepts a client connection               |
+| `connect()`       | Client connects to the server             |
+| `send()`          | Sends data                                |
+| `recv()`          | Receives data                             |
+| `encode()`        | Converts a string to bytes                |
+| `decode()`        | Converts bytes to a string                |
+| `close()`         | Closes the socket                         |
+
+---
+
+## Viva Questions
+
+1. **Why is TCP used?**
+
+   * TCP provides reliable, connection-oriented communication with error checking and ordered delivery.
+
+2. **Why use `encode()` and `decode()`?**
+
+   * Sockets transmit bytes, not strings. `encode()` converts a string to bytes before sending, and `decode()` converts received bytes back into a string.
+
+3. **What does `recv(1024)` mean?**
+
+   * It reads up to **1024 bytes** of incoming data in one call.
+
+4. **Why is this called an iterative server?**
+
+   * Because it serves **one client at a time**. It finishes communicating with the current client before accepting another one.

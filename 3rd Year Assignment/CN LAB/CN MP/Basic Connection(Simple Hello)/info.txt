@@ -1,0 +1,8 @@
+To design and implement a client–server application using TCP.
+
+Basic connection between one client and one server.
+Aim: To show how a TCP connection works between one client and one server.
+Example:
+Client sends: Hello Server
+Server replies: Hello Client
+

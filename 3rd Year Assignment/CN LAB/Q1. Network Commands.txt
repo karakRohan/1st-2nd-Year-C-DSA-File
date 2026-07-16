@@ -1,0 +1,23 @@
+Q1. Network Commands (hostname, getmac, netstat, etc.)
+
+
+
+import os
+
+print("1. Hostname")
+os.system("hostname")
+
+print("\n2. MAC Address")
+os.system("getmac")
+
+print("\n3. Netstat")
+os.system("netstat")
+
+print("\n4. Netstat -a")
+os.system("netstat -a")
+
+print("\n5. Netstat -sp udp")
+os.system("netstat -sp udp")
+
+print("\n6. Netstat -sp tcp")
+os.system("netstat -sp tcp")

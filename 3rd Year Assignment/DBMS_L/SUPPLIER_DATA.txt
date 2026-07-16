@@ -1,0 +1,108 @@
+SUPPLIER_DATA (SID: String (Primary key), SNAME: String, CITY: String);
+ITEM _INFO(ITEM_ID: String (Primary key), INAME: String,
+
+COLOR: String, WEIGHT: Number);
+SUPPLY_INFO(SID: String (Primary key),
+
+ITEM_ID: String (Primary key), QUANTITY: Number);
+
+*SID and ITEM_ID are composite primary key
+
+*i. Create all the relations and insert at least five records in each table.
+
+CREATE TABLE SUPPLIER_DATA (
+    SID VARCHAR2(10) PRIMARY KEY,
+    SNAME VARCHAR2(30),
+    CITY VARCHAR2(20)
+);
+
+CREATE TABLE ITEM_INFO (
+    ITEM_ID VARCHAR2(10) PRIMARY KEY,
+    INAME VARCHAR2(20),
+    COLOR VARCHAR2(10),
+    WEIGHT NUMBER(6,2)
+);
+
+CREATE TABLE SUPPLY_INFO (
+    SID VARCHAR2(10),
+    ITEM_ID VARCHAR2(10),
+    QUANTITY NUMBER(5),
+    PRIMARY KEY (SID, ITEM_ID),
+    FOREIGN KEY (SID) REFERENCES SUPPLIER_DATA(SID),
+    FOREIGN KEY (ITEM_ID) REFERENCES ITEM_INFO(ITEM_ID)
+);
+
+INSERT INTO SUPPLIER_DATA
+VALUES(
+    '&SID',
+    '&SNAME',
+    '&CITY'
+);
+
+*ii. Find all the existing suppliers.
+SELECT * FROM SUPPLIER_DATA;
+
+
+*iii. Find all the items which are sold by at least one supplier.
+SELECT DISTINCT I.*
+FROM ITEM_INFO I
+JOIN SUPPLY_INFO S
+ON I.ITEM_ID = S.ITEM_ID;
+
+*iv. Find all the suppliers who live in Delhi.
+SELECT *
+FROM SUPPLIER_DATA
+WHERE CITY='Delhi';
+
+*v. Find all the suppliers who do not live in Kolkata.
+SELECT *
+FROM SUPPLIER_DATA
+WHERE CITY<>'Kolkata';
+
+*vi. Find all the suppliers who do not sell any item.
+SELECT *
+FROM SUPPLIER_DATA
+WHERE SID NOT IN
+(SELECT SID FROM SUPPLY_INFO);
+
+*vii. Find all the suppliers who sell at least one item.
+SELECT DISTINCT SD.*
+FROM SUPPLIER_DATA SD
+JOIN SUPPLY_INFO SI
+ON SD.SID=SI.SID;
+
+*viii. Find all the suppliers who sell the item number ‘ITEM 1’.
+SELECT SD.*
+FROM SUPPLIER_DATA SD
+JOIN SUPPLY_INFO SI
+ON SD.SID=SI.SID
+WHERE SI.ITEM_ID='ITEM_01';
+
+*ix. Find all the suppliers who sell either the item number ‘ITEM 1’ or ‘ITEM 2’.
+SELECT DISTINCT SD.*
+FROM SUPPLIER_DATA SD
+JOIN SUPPLY_INFO SI
+ON SD.SID=SI.SID
+WHERE SI.ITEM_ID IN ('ITEM_01','ITEM_02');
+
+*x. Find all the suppliers who sell the item of color RED.
+SELECT DISTINCT SD.*
+FROM SUPPLIER_DATA SD
+JOIN SUPPLY_INFO SI
+ON SD.SID=SI.SID
+JOIN ITEM_INFO I
+ON SI.ITEM_ID=I.ITEM_ID
+WHERE I.COLOR='Red';
+
+*xi. Find all the suppliers who sell the item of color RED with quantity between 200 and
+500.
+SELECT DISTINCT SD.*
+FROM SUPPLIER_DATA SD
+JOIN SUPPLY_INFO SI
+ON SD.SID=SI.SID
+JOIN ITEM_INFO I
+ON SI.ITEM_ID=I.ITEM_ID
+WHERE I.COLOR='Red'
+AND SI.QUANTITY BETWEEN 200 AND 500;
+
+
